@@ -1,0 +1,358 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-primary: #09070f;
+  --bg-secondary: #120e22;
+  --bg-panel: rgba(22, 16, 41, 0.4);
+  --border-color: rgba(139, 92, 246, 0.1);
+  
+  --text-primary: #f5f3ff;
+  --text-secondary: #c0b9dd;
+  --text-muted: #7e75a3;
+  
+  --primary: #8b5cf6;
+  --primary-glow: rgba(139, 92, 246, 0.4);
+  --success: #10b981;
+  --danger: #ef4444;
+  
+  --badge-bg: rgba(139, 92, 246, 0.15);
+  --badge-text: #a78bfa;
+  
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(139, 92, 246, 0.15) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.05) 0px, transparent 50%);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  padding: 2rem;
+  overflow-x: hidden;
+}
+
+#root {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Header & Setup */
+.app-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  animation: fadeInDown 0.6s ease-out;
+}
+
+.app-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, #ddd6fe 0%, #8b5cf6 50%, #6d28d9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+.app-subtitle {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  font-weight: 300;
+  max-width: 650px;
+  margin: 0 auto 1.5rem auto;
+  line-height: 1.6;
+}
+
+/* Mode Selector Switch */
+.mode-toggle-container {
+  display: inline-flex;
+  background-color: var(--bg-secondary);
+  padding: 0.35rem;
+  border-radius: 50px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  margin-bottom: 1.5rem;
+}
+
+.mode-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 0.6rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: var(--font-sans);
+}
+
+.mode-btn:hover {
+  color: var(--text-primary);
+}
+
+.mode-btn.active-before {
+  background-color: var(--danger);
+  color: white;
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+}
+
+.mode-btn.active-after {
+  background-color: var(--success);
+  color: white;
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+/* Panel styling */
+.panel {
+  background: var(--bg-panel);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  margin-bottom: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.panel-header h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.panel-header h4 {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.panel-body {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.description {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.description code {
+  background-color: rgba(0, 0, 0, 0.3);
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  color: var(--primary);
+  font-family: monospace;
+}
+
+/* Visual Nested Indentation styling */
+.nested-1 {
+  background-color: rgba(22, 16, 41, 0.5);
+  border-left: 4px solid var(--primary);
+}
+
+.nested-2 {
+  background-color: rgba(30, 20, 55, 0.5);
+  border-left: 4px solid #a78bfa;
+}
+
+.nested-3 {
+  background-color: rgba(40, 25, 70, 0.5);
+  border-left: 4px solid #c084fc;
+  margin-bottom: 0;
+}
+
+/* Badges with keyframes flash on render */
+.badge {
+  padding: 0.25rem 0.6rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-family: monospace;
+}
+
+.render-badge {
+  background-color: var(--badge-bg);
+  color: var(--badge-text);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  animation: flashUpdate 0.5s ease-out;
+}
+
+@keyframes flashUpdate {
+  0% {
+    background-color: rgba(245, 158, 11, 0.8);
+    color: #ffffff;
+    transform: scale(1.1);
+  }
+  100% {
+    background-color: var(--badge-bg);
+    color: var(--badge-text);
+    transform: scale(1);
+  }
+}
+
+/* Parent Trigger Section */
+.controller-panel {
+  background: linear-gradient(135deg, rgba(22, 16, 41, 0.8) 0%, rgba(15, 10, 30, 0.8) 100%);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+.controller-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .controller-layout {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.controller-info {
+  max-width: 600px;
+}
+
+.controller-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.hint-box {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-left: 4px solid var(--primary);
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.hint-box.before-mode {
+  border-left-color: var(--danger);
+}
+
+.hint-box.after-mode {
+  border-left-color: var(--success);
+}
+
+/* Buttons */
+.btn {
+  background: none;
+  border: none;
+  padding: 0.7rem 1.4rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+  box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+.btn-primary:hover {
+  background-color: #9065f7;
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Visual Chart Mock for leaf */
+.widget-preview {
+  margin-top: 1rem;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  padding: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: 80px;
+  width: 100%;
+  max-width: 250px;
+  margin: 0 auto;
+  border-bottom: 2px solid rgba(139, 92, 246, 0.2);
+  padding-bottom: 2px;
+}
+
+.bar {
+  width: 20px;
+  background: linear-gradient(to top, var(--primary) 0%, #c084fc 100%);
+  border-radius: 4px 4px 0 0;
+  animation: heightGrow 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  transform-origin: bottom;
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+}
+
+@keyframes heightGrow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Animations */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
